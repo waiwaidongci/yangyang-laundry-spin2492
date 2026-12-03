@@ -27,6 +27,18 @@ class Parameters(BaseModel):
     contamination: float = Field(0.08, ge=0.02, le=0.25)
 
 
+class WarrantyParameters(BaseModel):
+    """Tuning for one repair-effectiveness settlement."""
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False, strict=True)
+    contamination: float = Field(0.08, ge=0.02, le=0.25)
+    min_improvement: float = Field(0.10, ge=0, le=5)
+    min_observations: int = Field(5, ge=1, le=200)
+    window_before_hours: float = Field(72, gt=0, le=24 * 30)
+    window_after_hours: float = Field(72, gt=0, le=24 * 30)
+    max_load_gap: float = Field(1.5, ge=0, le=25)
+
+
+
 def normalize(rows):
     identifiers = {row["id"] for row in rows}
     if len(identifiers) != len(rows):

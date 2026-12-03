@@ -4,7 +4,8 @@ from fastapi import APIRouter, Depends, Query
 
 from src.cache import client
 from src.database import pool
-from src.domain import contract, decision
+from src.domain import contract, decision, settlement_rule
+from src.schemas.warranty import DispatchInput, ObservationInput, ReceiptInput
 from src.enums import Role
 from src.models import audit
 from src.principal import require
@@ -30,6 +31,14 @@ def workflow():
         "observation": contract.Observation.model_json_schema(),
         "parameters": contract.Parameters.model_json_schema(),
         "handoff_rule": decision.RULE,
+        "warranty_settlement": {
+            "rule": settlement_rule.SETTLEMENT_RULE,
+            "defaults": settlement_rule.DEFAULTS,
+            "observation": ObservationInput.model_json_schema(),
+            "dispatch": DispatchInput.model_json_schema(),
+            "receipt": ReceiptInput.model_json_schema(),
+            "resource": "/api/warranty",
+        },
     }
 
 
